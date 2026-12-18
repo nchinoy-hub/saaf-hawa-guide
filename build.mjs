@@ -51,7 +51,7 @@ function page({ title, description, body, canonical }) {
 ${adsense}
 </head><body>
 <header class="site"><a class="brand" href="/">${esc(cfg.name)}</a>
-<nav><a href="/tools/purifier-size-calculator/">Size calculator</a><a href="/articles/">All guides</a><a href="/about/">About</a></nav></header>
+<nav><a href="/best-air-purifiers-under-10000-india/">Best under ₹10k</a><a href="/tools/purifier-size-calculator/">Size calculator</a><a href="/articles/">All guides</a><a href="/about/">About</a></nav></header>
 <main>${body}</main>
 <footer class="site"><p>As an Amazon Associate we earn from qualifying purchases. This never changes what we recommend. <a href="/disclosure/">Disclosure</a> · <a href="/privacy/">Privacy</a></p>
 <p>© ${new Date().getFullYear()} ${esc(cfg.name)}. General information, not medical advice.</p></footer>
@@ -76,13 +76,17 @@ const articles = fs.readdirSync(path.join(root, "content"))
 
 const card = (a) => `<li><a href="/${a.slug}/"><strong>${esc(a.title)}</strong></a><br><span class="muted">${esc(a.description)}</span></li>`;
 
+const ROUNDUP = "best-air-purifiers-under-10000-india";
+const roundupCta = `<p class="cta"><strong>Short on time?</strong> See our <a href="/${ROUNDUP}/">best air purifiers under ₹10,000</a>, picked by room size.</p>`;
+
 for (const a of articles) {
   const html = marked.parse(affiliate(a.body));
   const related = articles.filter((x) => x.slug !== a.slug).slice(0, 3).map(card).join("");
   const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.description, datePublished: a.date, dateModified: a.updated || a.date });
   write(`${a.slug}/index.html`, page({
     title: a.title, description: a.description, canonical: `/${a.slug}/`,
-    body: `<article><p class="muted">${esc(a.category || "Guide")} · Updated ${esc(a.updated || a.date)}</p><h1>${esc(a.title)}</h1>${html}</article>
+    body: `<article><p class="muted">${esc(a.category || "Guide")} · Updated ${esc(a.updated || a.date)}</p><h1>${esc(a.title)}</h1>${a.slug === ROUNDUP ? "" : roundupCta}${html}
+<p><a class="share" href="https://wa.me/?text=${encodeURIComponent(a.title + " " + cfg.url + "/" + a.slug + "/")}" target="_blank" rel="noopener">Share on WhatsApp</a></p></article>
 <script type="application/ld+json">${ld}</script>
 <aside><h2>Keep reading</h2><ul class="list">${related}</ul></aside>`,
   }));
@@ -94,7 +98,7 @@ write("index.html", page({
   title: cfg.name, description: cfg.tagline, canonical: "/",
   body: `<section class="hero"><h1>${esc(cfg.tagline)}</h1>
 <p>Plain-language guides on air purifiers, AQI and masks for Indian homes, written to help you spend less and breathe better.</p>
-<p><a class="btn" href="/tools/purifier-size-calculator/">Find the right purifier size for your room</a></p></section>
+<p><a class="btn" href="/best-air-purifiers-under-10000-india/">Best purifiers under ₹10,000</a> <a class="btn" href="/tools/purifier-size-calculator/">Size calculator</a></p></section>
 <h2>Latest guides</h2><ul class="list">${articles.slice(0, 10).map(card).join("")}</ul>`,
 }));
 

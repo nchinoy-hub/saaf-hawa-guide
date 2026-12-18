@@ -3,7 +3,7 @@
 header.site,footer.site,main{max-width:760px;margin:0 auto;padding:0 20px}
 header.site{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .brand{font-weight:700;color:var(--accent);text-decoration:none;font-size:1.15rem}
-nav a{margin-left:16px;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a{margin:0 14px 0 0;color:var(--ink);text-decoration:none;font-size:.95rem}
 h1{font-size:1.9rem;line-height:1.25;margin:.6em 0 .4em}h2{font-size:1.35rem;margin-top:1.8em}
 a{color:var(--accent)}.muted{color:var(--muted);font-size:.93rem}
 .hero{padding:28px 0 8px}.btn,.calc button{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
@@ -15,3 +15,10 @@ blockquote{margin:1em 0;padding:10px 16px;background:#eef4f2;border-left:4px sol
 .calc input,.calc select{width:100%;padding:8px;font-size:1rem;border:1px solid var(--line);border-radius:6px}
 #result{margin-top:16px;font-size:1.05rem}
 footer.site{margin-top:48px;padding-top:16px;padding-bottom:32px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.aff{background:var(--accent);color:#fff}.aff:hover{opacity:.9}
+.picks{display:grid;gap:16px;margin:20px 0}
+.pick{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px}
+.pick h3{margin:.2em 0 .3em;font-size:1.2rem}.pick ul{padding-left:18px;margin:.4em 0}
+.pick .tag{display:inline-block;margin:12px 0 0;padding:2px 10px;border-radius:99px;background:#eef4f2;color:var(--accent);font-size:.82rem;font-weight:700}
+.cta{background:#eef4f2;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:16px 0}
+.share{display:inline-block;margin:18px 0 0;padding:8px 14px;border-radius:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:600}

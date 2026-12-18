@@ -17,12 +17,18 @@
 <p>If your result falls between two models, pick the bigger one: running a larger purifier on a lower, quieter speed beats running a small one flat out.</p>
 <p>Next: <a href="/how-to-choose-an-air-purifier-india/">how to choose an air purifier</a>.</p>
 <script>
+function rec(c){var b=document.querySelector('a.brand').getAttribute('href')+'best-air-purifiers-under-10000-india/',t;
+ if(c<=150)t='a small-room purifier such as the <a href="'+b+'#small">Xiaomi 4 Compact or Honeywell V1</a>';
+ else if(c<=250)t='a 250 m³/h model such as the <a href="'+b+'#medium">Philips AC0920 or Honeywell Air Touch V2</a>';
+ else if(c<=360)t='the <a href="'+b+'#large">Xiaomi Smart Air Purifier 4 Lite</a> (360 m³/h)';
+ else t='either two purifiers (one per half of the room) or a larger model above ₹10,000. See our <a href="'+b+'">picks</a>';
+ return '<p class="cta">For this room we would look at '+t+'.</p>';}
 document.getElementById('go').onclick=function(){
  var u=document.getElementById('unit').value,l=+document.getElementById('len').value,w=+document.getElementById('wid').value,h=+document.getElementById('ht').value,a=+document.getElementById('ach').value;
  if(!(l>0&&w>0&&h>0)){document.getElementById('result').textContent='Please enter all three measurements.';return;}
  var vol=l*w*h; if(u==='ft') vol=vol*0.0283168;
  var m3h=Math.round(vol*a/10)*10, cfm=Math.round(m3h/1.699/5)*5, area=u==='ft'?Math.round(l*w)+' sq ft':(l*w).toFixed(1)+' m²';
- document.getElementById('result').innerHTML='Room: <strong>'+area+'</strong>, '+vol.toFixed(1)+' m³.<br>Look for a CADR of at least <strong>'+m3h+' m³/h</strong> (about <strong>'+cfm+' CFM</strong>).';
+ document.getElementById('result').innerHTML='Room: <strong>'+area+'</strong>, '+vol.toFixed(1)+' m³.<br>Look for a CADR of at least <strong>'+m3h+' m³/h</strong> (about <strong>'+cfm+' CFM</strong>).'+rec(m3h);
 };
 document.getElementById('go').click();
 </script>
