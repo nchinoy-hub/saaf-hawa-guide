@@ -1,0 +1,28 @@
+<!-- Air purifier room size calculator (CADR) | Work out the CADR your room needs, in m³/h and CFM, from its size and your city's pollution level. -->
+<h1>Air purifier size calculator</h1>
+<p>Enter your room size to see the minimum <strong>CADR</strong> (Clean Air Delivery Rate) an air purifier needs. CADR is the number to compare between models; "recommended room size" on the box is often optimistic.</p>
+<div class="calc">
+<label for="unit">Room size unit</label>
+<select id="unit"><option value="ft">Feet</option><option value="m">Metres</option></select>
+<label for="len">Length</label><input id="len" type="number" min="1" step="0.1" value="12">
+<label for="wid">Width</label><input id="wid" type="number" min="1" step="0.1" value="10">
+<label for="ht">Ceiling height</label><input id="ht" type="number" min="1" step="0.1" value="10">
+<label for="ach">How polluted is the air outside most winter days?</label>
+<select id="ach"><option value="3">Moderate (AQI 100–200)</option><option value="5" selected>Poor to very poor (AQI 200–400)</option><option value="6">Severe (AQI 400+), or someone has asthma</option></select>
+<p><button id="go" type="button">Calculate</button></p>
+<div id="result" aria-live="polite"></div>
+</div>
+<h2>How this works</h2>
+<p>Room volume × air changes per hour (ACH) = CADR needed. We use 3 to 6 air changes an hour depending on how polluted the outside air is, because Indian homes leak a lot of outdoor air in through doors and windows. 1 CFM is about 1.7 m³/h.</p>
+<p>If your result falls between two models, pick the bigger one: running a larger purifier on a lower, quieter speed beats running a small one flat out.</p>
+<p>Next: <a href="/how-to-choose-an-air-purifier-india/">how to choose an air purifier</a>.</p>
+<script>
+document.getElementById('go').onclick=function(){
+ var u=document.getElementById('unit').value,l=+document.getElementById('len').value,w=+document.getElementById('wid').value,h=+document.getElementById('ht').value,a=+document.getElementById('ach').value;
+ if(!(l>0&&w>0&&h>0)){document.getElementById('result').textContent='Please enter all three measurements.';return;}
+ var vol=l*w*h; if(u==='ft') vol=vol*0.0283168;
+ var m3h=Math.round(vol*a/10)*10, cfm=Math.round(m3h/1.699/5)*5, area=u==='ft'?Math.round(l*w)+' sq ft':(l*w).toFixed(1)+' m²';
+ document.getElementById('result').innerHTML='Room: <strong>'+area+'</strong>, '+vol.toFixed(1)+' m³.<br>Look for a CADR of at least <strong>'+m3h+' m³/h</strong> (about <strong>'+cfm+' CFM</strong>).';
+};
+document.getElementById('go').click();
+</script>
